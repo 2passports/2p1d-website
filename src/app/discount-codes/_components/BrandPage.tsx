@@ -104,6 +104,7 @@ export function BrandPage({
     seoIntro, whatYouCanBook, destinationsIntro, destinations, faqs,
     realExample, heroHeading, heroImage, heroVideoId,
     videos, videosHeading, videosIntro, boldCodeInCopy, centerCodeCard,
+    heroHeadingAccent, heroVideoCaption, heroCompact,
     heroVideoTitle, heroEyebrowFirst, heroEyebrow, heroOfferCardLabel,
     infoSections, whyUsefulHeading, lifestyleImage,
     productRanges, productRangesHeading, productRangesIntro, linkOfferText,
@@ -200,24 +201,24 @@ export function BrandPage({
           provided (image or video on the right), otherwise the standard centred
           hero used by other brand pages. */}
       {heroImage || heroVideoId ? (
-        <section className="hero-bg py-16 lg:py-20 px-4 sm:px-6 lg:px-8 text-white relative overflow-hidden">
+        <section className={`hero-bg ${heroCompact ? 'py-10 lg:py-14' : 'py-16 lg:py-20'} px-4 sm:px-6 lg:px-8 text-white relative overflow-hidden`}>
           {/* Layered glows for a more premium feel */}
           <div aria-hidden="true" className="absolute -top-16 right-0 w-96 h-96 rounded-full bg-[#FFD166]/15 blur-3xl pointer-events-none" />
           <div aria-hidden="true" className="absolute bottom-0 -left-10 w-80 h-80 rounded-full bg-[#74C7D8]/15 blur-3xl pointer-events-none" />
 
           <div className="max-w-6xl mx-auto relative">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-center">
+            <div className={`grid grid-cols-1 lg:grid-cols-2 ${heroCompact ? 'gap-8' : 'gap-10'} lg:gap-14 items-center`}>
 
               {/* Left: logo, heading, intro, code card, CTAs */}
               <div className="text-center lg:text-left">
                 {heroEyebrowFirst && (
-                  <p className="text-xs font-semibold tracking-widest uppercase text-accent mb-4">
+                  <p className={`text-xs font-semibold tracking-widest uppercase text-accent ${heroCompact ? 'mb-3' : 'mb-4'}`}>
                     {heroEyebrow ?? 'Discount Code'}
                   </p>
                 )}
                 {logoImage && (
-                  <div className="flex justify-center lg:justify-start mb-5">
-                    <div className="w-14 h-14 rounded-2xl bg-white/15 border border-white/20 flex items-center justify-center p-2.5">
+                  <div className={`flex justify-center lg:justify-start ${heroCompact ? 'mb-4' : 'mb-5'}`}>
+                    <div className={`w-14 h-14 rounded-2xl bg-white/15 border border-white/20 flex items-center justify-center ${heroCompact ? 'p-0.5' : 'p-2.5'}`}>
                       <img src={logoImage} alt={`${name} logo`} className="w-full h-full object-contain" />
                     </div>
                   </div>
@@ -227,10 +228,17 @@ export function BrandPage({
                     {heroEyebrow ?? 'Discount Code'}
                   </p>
                 )}
-                <h1 className="text-3xl md:text-4xl font-bold mb-4 leading-tight">
-                  {heroHeading ?? name}
+                <h1 className={`text-3xl md:text-4xl font-bold ${heroCompact ? 'mb-3' : 'mb-4'} leading-tight`}>
+                  {heroHeadingAccent ? (
+                    <>
+                      <span className="block">{heroHeading ?? name}</span>{' '}
+                      <span className="block text-accent">{heroHeadingAccent}</span>
+                    </>
+                  ) : (
+                    heroHeading ?? name
+                  )}
                 </h1>
-                <p className="text-white/80 leading-relaxed text-sm mb-6 max-w-md mx-auto lg:mx-0">
+                <p className={`text-white/80 leading-relaxed text-sm ${heroCompact ? 'mb-5' : 'mb-6'} max-w-md mx-auto lg:mx-0`}>
                   {renderCopy(heroTagline, affiliateUrl, codeToBold)}
                 </p>
 
@@ -240,12 +248,12 @@ export function BrandPage({
                 {unavailableStatus ? (
                   <OfferUnavailableNotice status={unavailableStatus} name={name} dark className="mb-6 max-w-sm mx-auto lg:mx-0 text-left" />
                 ) : hasCode ? (
-                  <div className={`bg-white/10 border border-white/20 rounded-2xl px-6 py-5 mb-6 max-w-sm mx-auto lg:mx-0${centerCodeCard ? ' text-center' : ''}`}>
+                  <div className={`bg-white/10 border border-white/20 rounded-2xl px-6 ${heroCompact ? 'py-4 mb-5' : 'py-5 mb-6'} max-w-sm mx-auto lg:mx-0${centerCodeCard ? ' text-center' : ''}`}>
                     <span className="inline-block bg-accent text-white text-sm font-bold px-3.5 py-1.5 rounded-full shadow-sm mb-3">
                       {offer}
                     </span>
-                    <CopyCodeButton code={code as string} dark centered={centerCodeCard} />
-                    <p className="text-white/40 text-xs mt-2">
+                    <CopyCodeButton code={code as string} dark centered={centerCodeCard} readableHint={heroCompact} />
+                    <p className={`${heroCompact ? 'text-white/75' : 'text-white/40'} text-xs mt-2`}>
                       Offers can change. Check at checkout.
                     </p>
                   </div>
@@ -313,6 +321,9 @@ export function BrandPage({
                       allowFullScreen
                     />
                   </div>
+                  {heroVideoCaption && (
+                    <p className="text-center text-sm text-white/75 mt-4">{heroVideoCaption}</p>
+                  )}
                 </div>
               ) : heroImage ? (
                 <div className="flex justify-center lg:justify-end">

@@ -77,6 +77,14 @@ export type BrandPageData = {
   heroVideoId?: string
   // Accessible title for the hero video. Defaults to "{name} feature video".
   heroVideoTitle?: string
+  // Optional caption centred under the hero video.
+  heroVideoCaption?: string
+  // Optional second line of the two-column hero H1, shown in the accent colour.
+  heroHeadingAccent?: string
+  // When true, the two-column hero uses tighter vertical spacing, a larger logo
+  // and higher contrast code card text. Off by default so other pages are
+  // unchanged.
+  heroCompact?: boolean
   // When true, the two-column hero shows the "Discount Code" eyebrow above the
   // logo rather than below it. Off by default so other pages are unchanged.
   heroEyebrowFirst?: boolean
@@ -1301,25 +1309,31 @@ export const coveron: BrandPageData = {
   name: 'Coveron',
   slug: 'coveron',
   affiliateUrl: 'https://coveron.com/dream',
-  offer: '71% off',
+  offer: '68% off',
   code: 'DREAM',
-  buttonLabel: 'Get 71% Off Coveron',
+  buttonLabel: 'Get 68% Off Coveron',
   logoImage: '/logos/coveron.png',
   badgeText: 'Coveron',
-  seoTitle: 'Coveron Black Friday Discount Code 2026 | 71% Off',
+  seoTitle: 'Coveron Discount Code 2026 | 68% Off in December',
   seoDescription:
-    'Get 71% off Coveron this Black Friday with code DREAM. Use our Coveron discount link and code to save on scam protection.',
-  heroHeading: 'Coveron Black Friday Discount Code',
-  heroVideoId: 'rzbouDEZyC4',
+    'Get 68% off Coveron this December with code DREAM. Use our Coveron discount link and code to save on scam protection.',
+  heroEyebrow: 'Exclusive December Offer',
+  heroHeading: 'Coveron Discount Code',
+  heroHeadingAccent: 'Get 68% Off',
+  heroCompact: true,
+  heroVideoId: 'a4U0kiD6TCk',
   heroVideoTitle: 'Watch our Coveron video',
+  heroVideoCaption: 'Watch us explain how Coveron works',
+  videosHeading: 'More about Coveron',
+  videos: [{ id: 'rzbouDEZyC4', placement: 'afterHowToUse' }],
   heroEyebrowFirst: true,
   centerCodeCard: true,
   heroTagline:
-    'Get 71% off Coveron this Black Friday with code DREAM. One scam can cost you everything. Protect yourself now with Coveron and save 71% this Black Friday.',
+    'Protect yourself from online scams and save 68% on Coveron this December with our code DREAM.',
   intro:
-    'Staying safe online matters more than ever when you are travelling and relying on lots of accounts and services. Coveron is a digital protection service focused on helping you stay safer from online scams, and this Black Friday you can get 71% off with our code DREAM.',
+    'Staying safe online matters more than ever when you are travelling and relying on lots of accounts and services. Coveron is a digital protection service focused on helping you stay safer from online scams, and this December you can get 68% off with our code DREAM.',
   seoIntro: [
-    'Looking for a Coveron Black Friday discount code or promo code for 2026? Use our code DREAM through our Coveron link to get 71% off.',
+    'Looking for a Coveron discount code or promo code for December 2026? Use our code DREAM through our Coveron link to get 68% off.',
     'Coveron is aimed at online safety and scam protection, which can be reassuring when so much of travel now runs through online accounts, bookings and payments.',
   ],
   whatItIs: [
@@ -1339,19 +1353,19 @@ export const coveron: BrandPageData = {
   howToUseSteps: [
     'Click our Coveron link to visit their website.',
     'Enter code DREAM where prompted.',
-    'Check that the 71% Black Friday discount has been applied.',
+    'Check that the 68% discount has been applied.',
     'Check the current price and terms before signing up.',
   ],
   faqs: [
     {
       question: 'What is the Coveron discount code?',
       answer:
-        'The code is DREAM. Use it through our Coveron link to get 71% off this Black Friday.',
+        'The code is DREAM. Use it through our Coveron link to get 68% off in December 2026.',
     },
     {
       question: 'Is the Coveron offer limited?',
       answer:
-        'Yes. The 71% off is a Black Friday promotion and may be time-limited. Black Friday offers can change or end at any time, so check the latest terms on Coveron before purchasing.',
+        'Yes. The 68% off is a December 2026 promotion and may be time-limited. The offer can change or end at any time, so check the latest terms on Coveron before purchasing.',
     },
     {
       question: 'How is Coveron relevant to travel?',
@@ -1360,7 +1374,7 @@ export const coveron: BrandPageData = {
     },
   ],
   importantNotes:
-    'The 71% off is a Black Friday promotion and may be time-limited. Black Friday offers can change or end at any time, so check the latest terms on Coveron before purchasing.',
+    'The 68% off is a December 2026 promotion and may be time-limited. The offer can change or end at any time, so check the latest terms on Coveron before purchasing.',
 }
 
 export const fitnexaSomnipods3: BrandPageData = {

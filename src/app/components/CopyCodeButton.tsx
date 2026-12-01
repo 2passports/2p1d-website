@@ -8,9 +8,11 @@ type Props = {
   dark?: boolean
   // centered: centre the label, code and hint instead of left aligning them
   centered?: boolean
+  // readableHint: stronger contrast for the dark variant's label and copy hint
+  readableHint?: boolean
 }
 
-export function CopyCodeButton({ code, dark = false, centered = false }: Props) {
+export function CopyCodeButton({ code, dark = false, centered = false, readableHint = false }: Props) {
   const align = centered ? 'text-center' : 'text-left'
 
   const [copied, setCopied] = useState(false)
@@ -49,7 +51,7 @@ export function CopyCodeButton({ code, dark = false, centered = false }: Props) 
           {code}
         </p>
         <p
-          className={`text-[10px] mt-1.5 transition-colors ${copied ? 'text-white' : 'text-white/40'}`}
+          className={`text-[10px] mt-1.5 transition-colors ${copied ? 'text-white' : readableHint ? 'text-white/80' : 'text-white/40'}`}
           aria-live="polite"
         >
           {copied ? 'Copied!' : 'Click to copy'}

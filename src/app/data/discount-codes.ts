@@ -575,7 +575,7 @@ export const discountCodes: DiscountCode[] = [
   },
   {
     name: 'Coveron',
-    offer: '71% off',
+    offer: '68% off',
     code: 'DREAM',
     affiliateUrl: 'https://coveron.com/dream',
     description:
@@ -586,18 +586,18 @@ export const discountCodes: DiscountCode[] = [
       'While travelling we rely on lots of online accounts and services, so extra protection against scams can be reassuring.',
     bestFor: 'Online safety, scam protection and staying safer across the accounts you use while travelling.',
     personalNote:
-      'Get 71% off Coveron this Black Friday with code DREAM through our link.',
+      'Get 68% off Coveron this December with code DREAM through our link.',
     bestForTags: ['Online safety', 'Scam protection', 'Digital security'],
-    buttonLabel: 'Get 71% Off Coveron',
+    buttonLabel: 'Get 68% Off Coveron',
     slug: 'coveron',
     badgeText: 'Coveron',
     logoImage: '/logos/coveron.png',
     category: 'Connectivity and Online Safety',
-    verifiedDate: '2026-10-30',
-    contentUpdated: '2026-10-30',
+    verifiedDate: '2026-12-01',
+    contentUpdated: '2026-12-01',
     offerStatus: 'limited',
     partnershipType: 'affiliate',
-    termsNote: 'Black Friday promotion. It can change or end at any time.',
+    termsNote: 'December 2026 promotion. It can change or end at any time.',
   },
   {
     name: 'Fitnexa SomniPods 3',
